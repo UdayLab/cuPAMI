@@ -1,24 +1,33 @@
 #!/bin/sh
-# Build and upload cuPAMI.
-#   sh uploadPYPI.sh          upload to TestPyPI (default)
-#   sh uploadPYPI.sh pypi     upload to PyPI
+# Build cuPAMI, upload it to TestPyPI, check that it installs, then upload to PyPI.
+#   sh uploadPYPI.sh
 set -eu
 cd "$(dirname "$0")"
 
-case "${1:-testpypi}" in
-    testpypi) repository=testpypi; page=https://test.pypi.org/project/cupami/ ;;
-    pypi)     repository=pypi;     page=https://pypi.org/project/cupami/ ;;
-    *) echo "usage: sh uploadPYPI.sh [testpypi|pypi]" >&2; exit 2 ;;
-esac
+version=$(sed -n "s/^ *version='\([^']*\)'.*/\1/p" setup.py)
 
-# Build into a fresh directory so older releases are never uploaded.
-release_dir=$(mktemp -d)
-trap 'python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$release_dir"' EXIT
+echo "Uninstall old cuPAMI version"
+python3 -m pip uninstall -y cupami
+
+# Remove earlier builds so older releases are never uploaded.
+rm -rf dist/ cupami.egg-info/ build/
 
 echo "Running setup"
-python3 setup.py sdist --dist-dir "$release_dir" bdist_wheel --dist-dir "$release_dir"
-python3 -m twine check "$release_dir"/*
+python3 setup.py sdist bdist_wheel
 
-echo "Uploading cuPAMI to $repository"
-python3 -m twine upload --repository "$repository" "$release_dir"/*
-echo "Completed: $page"
+echo "Uploading to test repository"
+python3 -m twine upload --verbose --repository-url https://test.pypi.org/legacy/ dist/*
+
+echo "Wait for the test repository to update"
+sleep 60
+
+echo "Installing cuPAMI $version from TestPyPI"
+python3 -m pip install --index-url https://test.pypi.org/simple/ --no-deps --no-cache-dir --verbose "cupami==$version"
+
+echo "Uploading cuPAMI to main PyPI repository"
+python3 -m twine upload dist/*
+
+echo "Deleting unnecessary files"
+rm -rf dist/ cupami.egg-info/ build/
+
+echo "Completed."

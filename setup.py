@@ -22,7 +22,7 @@ with open('README.md', 'r', encoding='utf-8') as fh:
 
 setuptools.setup(
     name='cupami',
-    version='2026.11.02',
+    version='2026.12.01',
     author='Rage Uday Kiran',
     author_email='uday.rage@gmail.com',
     description='GPU-accelerated pattern mining with CUDA: frequent, periodic, fuzzy, spatial, and coverage patterns',
