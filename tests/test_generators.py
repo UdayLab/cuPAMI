@@ -54,7 +54,7 @@ class GeneratorTest(unittest.TestCase):
                 path = Path(directory) / 'data.csv'
                 for direct in (False, True):
                     with patch.dict('sys.modules', {'psutil': psutil}), patch(
-                        'cupami.extras.syntheticDataGenerator.TransactionalDatabase.time.perf_counter',
+                        'time.perf_counter',
                         side_effect=[10, 12.5],
                     ):
                         if direct:

@@ -17,7 +17,7 @@ class MinerExamplesTest(unittest.TestCase):
 
     def test_timing_labels_exclude_idle_time(self):
         with patch.object(cuApriori, '_readTransactions', return_value=[('a',)]), patch(
-            'cupami.frequentPattern.cuApriori.time.perf_counter', side_effect=[10, 12.5]
+            'time.perf_counter', side_effect=[10, 12.5]
         ):
             miner = cuApriori([], 1, use_gpu_io=False, use_gds=False)
         self.assertEqual(miner.getLoadingTime(), 2.5)
