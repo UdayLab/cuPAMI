@@ -206,6 +206,16 @@ and applying minimum coverage to singleton output. The referenced PAMI code
 returns all eligible singletons. This implementation does not claim CMine++
 pruning or a separately published CUDA algorithm.
 
+## Fuzzy coverage patterns
+
+`cuFuzzyCMine` applies the ordered overlap definition of the
+[CMine model](https://archives.iw3c2.org/www2011/proceedings/companion/p131.pdf)
+to fuzzy memberships, using the max/min operators of
+[Zadeh's fuzzy set model](https://people.eecs.berkeley.edu/~pister/publications/FamousPapers/Zadeh65FuzzySets.pdf).
+It shares the prefix search of `cuCMine` and the fuzzy reader of `cuFFIMiner`.
+A CUDA block per extension reduces overlap and coverage over float64
+membership rows.
+
 ## Shared code, generation, and formats
 
 Existing `_bitsets.py` and `_gpu_io.py` provenance remains

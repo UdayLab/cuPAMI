@@ -4,6 +4,7 @@ Short usage guides for each cuPAMI mining algorithm.
 
 - [cuApriori](cuApriori.md)
 - [cuCMine](cuCMine.md)
+- [cuFuzzyCMine](cuFuzzyCMine.md)
 - [clApriori (OpenCL)](clApriori.md)
 - [cuEclat](cuEclat.md)
 - [cuFPGrowth](cuFPGrowth.md)
@@ -23,6 +24,7 @@ Short usage guides for each cuPAMI mining algorithm.
 
 cuApriori
 cuCMine
+cuFuzzyCMine
 clApriori
 cuEclat
 cuFFIMiner

@@ -31,6 +31,15 @@ Coverage patterns
    :show-inheritance:
    :special-members: __init__
 
+Fuzzy coverage patterns
+-----------------------
+
+.. autoclass:: cupami.fuzzyCoveragePattern.cuFuzzyCMine.cuFuzzyCMine
+   :members:
+   :inherited-members:
+   :show-inheritance:
+   :special-members: __init__
+
 Periodic-frequent patterns
 --------------------------
 

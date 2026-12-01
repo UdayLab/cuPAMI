@@ -180,11 +180,11 @@ class cuFFIMiner(cuApriori):
 
     def _readCsv(self, source):
         if not isinstance(source, (str, Path)):
-            raise TypeError('cuFFIMiner requires a fuzzy CSV filename or text URL')
+            raise TypeError(f'{type(self).__name__} requires a fuzzy CSV filename or text URL')
         is_url = urlparse(str(source)).scheme in ('http', 'https')
         suffix = Path(urlparse(str(source)).path if is_url else source).suffix.lower()
         if suffix in ('.bin', '.parquet'):
-            raise ValueError('cuFFIMiner currently accepts fuzzy CSV/text only')
+            raise ValueError(f'{type(self).__name__} accepts fuzzy CSV/text only')
         if is_url:
             with urlopen(str(source), timeout=60) as response:
                 with io.TextIOWrapper(response, encoding='utf-8-sig', newline='') as stream:
@@ -265,15 +265,19 @@ class cuFFIMiner(cuApriori):
         labels = [self._labels[i] for i in selected]
         if not labels:
             return [], None
+        matrix = self._membershipMatrix(cp, columns, values, selected)
+        for label, support in zip(labels, cp.asnumpy(matrix.sum(axis=1, dtype=cp.float64)).tolist()):
+            self._finalPatterns[(label,)] = float(support)
+        return labels, matrix
+
+    def _membershipMatrix(self, cp, columns, values, selected):
         mapping = cp.full(len(self._labels), -1, dtype=cp.int64)
         mapping[cp.asarray(selected, dtype=cp.int64)] = cp.arange(len(selected))
         mapped = mapping[columns]
         keep = mapped >= 0
-        matrix = cp.zeros((len(labels), self._transactionCount), dtype=cp.float64)
+        matrix = cp.zeros((len(selected), self._transactionCount), dtype=cp.float64)
         matrix[mapped[keep], cp.asarray(self._rows)[keep]] = values[keep]
-        for label, support in zip(labels, cp.asnumpy(matrix.sum(axis=1, dtype=cp.float64)).tolist()):
-            self._finalPatterns[(label,)] = float(support)
-        return labels, matrix
+        return matrix
 
     def mine(self):
         self._startTime = time.perf_counter()

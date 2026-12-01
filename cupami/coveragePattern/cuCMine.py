@@ -16,6 +16,7 @@ docs/algorithm-references.md for the model and implementation differences.
 
 from __future__ import annotations
 
+from functools import partial
 import math
 from numbers import Real
 from pathlib import Path
@@ -28,6 +29,21 @@ if __name__ == "__main__" and not __package__:
 
 from ..frequentPattern.cuApriori import cuApriori
 from ..frequentPattern._bitsets import build_bitsets, count_supports, intersect_extensions
+
+
+def _coveragePrefixes(vectors, supports, extensions):
+    """Visit every overlap-valid prefix, including those below minCS."""
+    roots = (((i,), vectors[i], support, i + 1) for i, support in enumerate(supports))
+    stack = [roots]
+    while stack:
+        node = next(stack[-1], None)
+        if node is None:
+            stack.pop()
+            continue
+        pattern, covered, coverage, start = node
+        yield pattern, coverage
+        if start < len(supports):
+            stack.append(extensions(pattern, covered, coverage, start))
 
 
 class cuCMine(cuApriori):
@@ -93,19 +109,10 @@ class cuCMine(cuApriori):
             bits = bits[cp.asarray(order)]
             names = [items[i] for i in order]
             supports = [supports[i] for i in order]
-            roots = (((i,), bits[i], supports[i], i + 1) for i in range(len(order)))
-            stack = [iter(roots)]
-            while stack:
-                node = next(stack[-1], None)
-                if node is None:
-                    stack.pop()
-                    continue
-                pattern, covered, coverage, start = node
+            extend = partial(self._extensions, cp, bits=bits, supports=supports)
+            for pattern, coverage in _coveragePrefixes(bits, supports, extend):
                 if coverage / self._transactionCount >= self.minCS:
                     self._finalPatterns[tuple(names[i] for i in pattern)] = coverage
-                if start < len(order):
-                    stack.append(self._extensions(
-                        cp, pattern, covered, coverage, start, bits, supports))
         cp.cuda.get_current_stream().synchronize()
         self._endTime = time.perf_counter()
 
