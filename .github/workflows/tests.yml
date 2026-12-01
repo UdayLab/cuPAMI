@@ -1,0 +1,56 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  cpu:
+    # GitHub's free runners have no GPU: this checks installation, import and
+    # the tests that need no CUDA device. Run the full suite on a GPU machine.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v6
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install cuPAMI
+      run: python -m pip install . pyarrow
+    - name: Check that the installed package imports
+      working-directory: ${{ runner.temp }}
+      run: python -c "import cupami; print(cupami.__version__)"
+    - name: Run CPU-only tests
+      run: |
+        python -m unittest -v \
+            tests.test_cl_apriori.OpenCLInputValidationTest.test_gpu_only_enumeration_prefers_amd \
+            tests.test_cl_apriori.OpenCLInputValidationTest.test_invalid_thresholds_and_device_options \
+            tests.test_cl_apriori.OpenCLInputValidationTest.test_package_import_does_not_require_cupy_or_pyopencl \
+            tests.test_cu_cmine.ParametersTest.test_invalid_ratios_before_loading \
+            tests.test_cu_fuzzy.FuzzyTest.test_invalid_input \
+            tests.test_generators.GeneratorTest.test_average_length_and_reproducibility \
+            tests.test_generators.GeneratorTest.test_boundaries_and_fractional_lengths \
+            tests.test_generators.GeneratorTest.test_invalid_average \
+            tests.test_generators.GeneratorTest.test_measurements_for_memory_and_direct_file_generation \
+            tests.test_generators.GeneratorTest.test_missing_psutil_and_write_errors \
+            tests.test_generators.GeneratorTest.test_saved_and_direct_generation_round_trip \
+            tests.test_generators.GeneratorTest.test_temporal_merging_keeps_unique_items \
+            tests.test_generators.GeneratorTest.test_temporal_repeat_and_missing_flags \
+            tests.test_miner_examples.MinerExamplesTest.test_timing_labels_exclude_idle_time \
+            tests.test_periodic_miners.PeriodicMinersTest.test_invalid_inputs \
+            tests.test_quantitative_data.QuantitativeDataTest.test_atomic_failure_and_in_place_conversion \
+            tests.test_quantitative_data.QuantitativeDataTest.test_bad_quantitative_files \
+            tests.test_quantitative_data.QuantitativeDataTest.test_binary_and_temporal_all_format_pairs \
+            tests.test_quantitative_data.QuantitativeDataTest.test_cli_and_delimiters \
+            tests.test_quantitative_data.QuantitativeDataTest.test_generated_saved_and_streamed_data \
+            tests.test_quantitative_data.QuantitativeDataTest.test_quantitative_all_format_pairs \
+            tests.test_quantitative_data.QuantitativeDataTest.test_separate_generators_and_reproducibility \
+            tests.test_transaction_converter.TransactionConverterTest.test_invalid_ids_do_not_create_output \
+            tests.test_transaction_converter.TransactionConverterTest.test_normalization_and_empty_database \
+            tests.test_transaction_converter.TransactionConverterTest.test_shared_converter_dispatch \
+            tests.test_transaction_converter.TransactionConverterTest.test_tab_csv_round_trip_all_formats \
+            tests.test_transaction_converter.TransactionConverterTest.test_temporal_round_trip_preserves_repeats_and_empty_baskets \
+            tests.test_transaction_formats.TransactionFormatsTest.test_invalid_binary_files \
+            tests.test_transaction_formats.TransactionFormatsTest.test_invalid_parquet_files

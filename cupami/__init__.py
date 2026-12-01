@@ -1,5 +1,7 @@
 """GPU pattern-mining utilities with CUDA and experimental OpenCL backends."""
 
+__version__ = "2026.12.01"
+
 from .extras.syntheticDataGenerator import (
     BinaryTransactionalDatabase, QuantitativeTransactionalDatabase,
     TemporalDatabase, TransactionalDatabase,

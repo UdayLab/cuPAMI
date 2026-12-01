@@ -76,8 +76,8 @@ Each algorithm name links to its guide with inputs, parameters, and examples.
 
 | Data | Algorithm | Parameters | Notebook |
 |---|---|---|---|
-| Binary transactional coverage | [`cuCMine`](docs/algorithms/cuCMine.md) | `minRF`, `minCS`, `maxOR` | [Notebook](notebooks/coveragePattern/cuCMine.ipynb) |
-| Fuzzy transactional coverage | [`cuFuzzyCMine`](docs/algorithms/cuFuzzyCMine.md) | `minRF`, `minCS`, `maxOR` | [Notebook](notebooks/fuzzyCoveragePattern/cuFuzzyCMine.ipynb) |
+| Binary transactional coverage | [`cuCMine`](docs/algorithms/cuCMine.md) | `minRF`, `minCS`, `maxOR` | [Notebook](notebooks/coveragePattern/cuCMine.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/udayRage/cuPAMI/blob/main/notebooks/coveragePattern/cuCMine.ipynb) |
+| Fuzzy transactional coverage | [`cuFuzzyCMine`](docs/algorithms/cuFuzzyCMine.md) | `minRF`, `minCS`, `maxOR` | [Notebook](notebooks/fuzzyCoveragePattern/cuFuzzyCMine.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/udayRage/cuPAMI/blob/main/notebooks/fuzzyCoveragePattern/cuFuzzyCMine.ipynb) |
 | Binary transactional | [`cuApriori`](docs/algorithms/cuApriori.md) | `minSup` | [Notebook](notebooks/frequentPattern/cuApriori.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/udayRage/cuPAMI/blob/main/notebooks/frequentPattern/cuApriori.ipynb) |
 | Binary transactional | [`cuEclat`](docs/algorithms/cuEclat.md) | `minSup` | [Notebook](notebooks/frequentPattern/cuEclat.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/udayRage/cuPAMI/blob/main/notebooks/frequentPattern/cuEclat.ipynb) |
 | Binary transactional | [`cuFPGrowth`](docs/algorithms/cuFPGrowth.md) | `minSup` | [Notebook](notebooks/frequentPattern/cuFPGrowth.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/udayRage/cuPAMI/blob/main/notebooks/frequentPattern/cuFPGrowth.ipynb) |
