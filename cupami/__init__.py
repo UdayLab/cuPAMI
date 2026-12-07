@@ -8,6 +8,7 @@ from .extras.syntheticDataGenerator import (
 )
 from .frequentPattern import cuApriori, cuEclat, cuFPGrowth, clApriori
 from .correlatedPattern import cuCoMine
+from .multipleMinimumSupportBasedFrequentPattern import cuMSEclat
 from .coveragePattern import cuCMine
 from .fuzzyCoveragePattern import cuFuzzyCMine
 from .fuzzyFrequentPattern import cuFFIMiner, cuMFFIMiner, cuMultiFuzzyBaseline
@@ -20,7 +21,7 @@ __all__ = [
     "TransactionalDatabase", "TemporalDatabase",
     "BinaryTransactionalDatabase", "QuantitativeTransactionalDatabase",
     "cuApriori", "cuEclat", "cuFPGrowth", "clApriori",
-    "cuCoMine",
+    "cuCoMine", "cuMSEclat",
     "cuCMine", "cuFuzzyCMine",
     "cuPFApriori", "cuPFEclat", "cuPFGrowth", "gPFMiner",
     "cuFFIMiner", "cuMFFIMiner", "cuMultiFuzzyBaseline", "cuSpatialEclat",

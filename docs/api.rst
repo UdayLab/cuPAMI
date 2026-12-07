@@ -30,6 +30,14 @@ Correlated transactional
    :inherited-members:
    :special-members: __init__
 
+Multiple minimum supports
+-------------------------
+
+.. autoclass:: cupami.multipleMinimumSupportBasedFrequentPattern.cuMSEclat.cuMSEclat
+   :members:
+   :inherited-members:
+   :special-members: __init__
+
 Coverage patterns
 -----------------
 
