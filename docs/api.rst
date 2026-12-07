@@ -22,6 +22,14 @@ Frequent patterns
    :show-inheritance:
    :special-members: __init__
 
+Correlated transactional
+------------------------
+
+.. autoclass:: cupami.correlatedPattern.cuCoMine.cuCoMine
+   :members:
+   :inherited-members:
+   :special-members: __init__
+
 Coverage patterns
 -----------------
 

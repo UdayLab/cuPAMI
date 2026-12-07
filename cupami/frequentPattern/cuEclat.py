@@ -172,11 +172,7 @@ class cuEclat(cuApriori):
         items, rows, columns = self._getDevicePairs(cp)
         bitsets = _bitsets.build_bitsets(cp, rows, columns, self._transactionCount, len(items))
         supports = _bitsets.count_supports(cp, bitsets, [[i] for i in range(len(items))])
-        frequent = []
-        for index, support in enumerate(supports):
-            if support >= self._minSup:
-                frequent.append(index)
-                self._finalPatterns[(items[index],)] = int(support)
+        frequent = self._candidateItems(items, supports)
 
         # Pair preprocessing forms the prefix classes described in the Eclat
         # papers. Its cost is included in mine(), not amortized away.
@@ -188,8 +184,7 @@ class cuEclat(cuApriori):
                 break
             pairSupports = _bitsets.count_supports(cp, bitsets, batch)
             for (left, right), support in zip(batch, pairSupports):
-                if support >= self._minSup:
-                    self._finalPatterns[(items[left], items[right])] = int(support)
+                if self._recordPattern((items[left], items[right]), support):
                     classes.setdefault(left, []).append(right)
 
         for left, extensions in classes.items():
@@ -201,6 +196,16 @@ class cuEclat(cuApriori):
 
         cp.cuda.get_current_stream().synchronize()
         self._endTime = time.perf_counter()
+
+    def _recordPattern(self, pattern, support):
+        if support < self._minSup:
+            return False
+        self._finalPatterns[pattern] = int(support)
+        return True
+
+    def _candidateItems(self, items, supports):
+        return [i for i, support in enumerate(supports)
+                if self._recordPattern((items[i],), support)]
 
     def _candidatePairs(self, frequent, items):
         return combinations(frequent, 2)
@@ -233,9 +238,8 @@ class cuEclat(cuApriori):
                 intersections, supports = _bitsets.intersect_extensions(cp, vertical[position], batchBits)
                 keep = []
                 for offset, support in enumerate(supports):
-                    if support >= self._minSup:
-                        name = batchLabels[offset]
-                        self._finalPatterns[nextPrefix + (name,)] = int(support)
+                    name = batchLabels[offset]
+                    if self._recordPattern(nextPrefix + (name,), support):
                         names.append(name)
                         keep.append(offset)
                 if keep:
